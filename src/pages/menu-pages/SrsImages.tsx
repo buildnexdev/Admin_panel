@@ -245,7 +245,7 @@ const SrsImages = () => {
                                             {imgs.length > 0 ? (
                                                 <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
                                                     {imgs.slice(0, 3).map((url: string, i: number) => (
-                                                        <img key={i} src={url.startsWith('http') ? url : Img_Url + url} alt="" style={{ width: 36, height: 36, objectFit: 'cover', borderRadius: 6 }} />
+                                                        <img key={i} src={url.startsWith('http') ? url : Img_Url + url.replace(/^\/+/, '')} alt="" style={{ width: 36, height: 36, objectFit: 'cover', borderRadius: 6 }} />
                                                     ))}
                                                     {imgs.length > 3 && <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>+{imgs.length - 3}</span>}
                                                 </div>
@@ -399,7 +399,7 @@ const SrsImages = () => {
                                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                                                     {editExistingImageUrls.map((url, i) => (
                                                         <div key={i} style={{ position: 'relative' }}>
-                                                            <img src={url.startsWith('http') ? url : Img_Url + url} alt="" style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 8 }} />
+                                                            <img src={url.startsWith('http') ? url : Img_Url + url.replace(/^\/+/, '')} alt="" style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 8 }} />
                                                             <button type="button" onClick={() => removeEditExisting(i)} style={{ position: 'absolute', top: -6, right: -6, width: 22, height: 22, borderRadius: '50%', border: 'none', backgroundColor: '#ef4444', color: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }} aria-label="Remove"><X size={12} /></button>
                                                         </div>
                                                     ))}

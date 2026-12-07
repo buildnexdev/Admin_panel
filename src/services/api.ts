@@ -327,11 +327,12 @@ export const saveBannerPaths = async (data: { bannerPaths: string[]; companyID: 
 export const imageUploadToS3 = async (result: any, path: any, loginData: any, fileType?: any) => {
     const { companyID, databaseName } = loginData || {};
     const formData = new FormData();
-    formData.append('photoimg', result);
+    // Append metadata fields before the file so Multer receives them during key generation
     formData.append('typeval', path);
     if (companyID) formData.append('companyID', companyID);
     if (databaseName) formData.append('databaseName', databaseName);
     formData.append('fileFormat', fileType ? fileType : 'Image');
+    formData.append('photoimg', result);
 
     const token = localStorage.getItem('auth_token');
     const headers: Record<string, string> = {};
